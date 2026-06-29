@@ -1,0 +1,16 @@
+{
+  "name": "status-page-doctor",
+  "version": "0.1.0",
+  "description": "Audit incident and status page updates for clear customer impact, timestamps, current status, next update, mitigation, and RCA readiness.",
+  "type": "module",
+  "bin": { "status-page-doctor": "./bin/status-page-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/status-page-doctor.js examples/good.md --profile strict --fail-on-warning && node bin/status-page-doctor.js examples/bad.md --fail-on-error >/tmp/status-page-bad.txt; test $? -eq 1 || true"
+  },
+  "keywords": ["status-page", "incident", "sre", "outage", "customer-communication", "devops", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}
